@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindConnect - Salud Mental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cbc;
+            --accent-color: #88a0c7;
+            --light-color: #e8edf5;
+            --dark-color: #2c3e50;
+            --success-color: #5cb85c;
+            --warning-color: #f0ad4e;
+            --danger-color: #d9534f;
+            --text-color: #333;
+            --text-light: #666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #e8edf5 0%, #f0f4fa 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Secciones */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas de Psicólogos */
+        .psychologists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .psychologist-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .psychologist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .psychologist-img {
+            height: 200px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--primary-color);
+        }
+
+        .psychologist-info {
+            padding: 25px;
+        }
+
+        .psychologist-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .psychologist-specialty {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .psychologist-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+            color: var(--warning-color);
+        }
+
+        .psychologist-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: var(--light-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Encuestas */
+        .surveys-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .survey-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .survey-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .survey-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .survey-title h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .survey-progress {
+            margin: 25px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .survey-questions {
+            margin-top: 20px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .option input {
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 500px;
+        }
+
+        .sidebar {
+            background-color: var(--light-color);
+            padding: 30px 20px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-item {
+            padding: 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-item.active, .sidebar-item:hover {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .dashboard-content {
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                padding: 20px;
+            }
+            
+            .sidebar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Pestañas */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MindConnect</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#psicologos">Psicólogos</a>
+                    <a href="#encuestas">Encuestas</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#como-funciona">Cómo funciona</a>
+                </div>
+                <div class="user-menu">
+                    <button class="btn btn-secondary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus"></i> Registrarse
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Conectamos tu bienestar emocional con especialistas</h1>
+            <p>Encuentra al psicólogo ideal para ti y realiza un seguimiento de tu progreso con nuestras miniencuestas personalizadas.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="findPsychologistBtn">
+                    <i class="fas fa-search"></i> Encontrar Psicólogo
+                </button>
+                <button class="btn btn-secondary" id="startSurveyBtn">
+                    <i class="fas fa-clipboard-list"></i> Realizar Encuesta
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Psicólogos -->
+    <section class="section" id="psicologos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Psicólogos Disponibles</h2>
+                <p>Conecta con profesionales verificados especializados en diferentes áreas de la salud mental.</p>
+            </div>
+            <div class="psychologists-grid">
+                <!-- Psicólogo 1 -->
+                <div class="psychologist-card">
+                    <div class="psychologist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="psychologist-info">
+                        <h3>Dra. Elena Martínez</h3>
+                        <span class="psychologist-specialty">Psicología Clínica</span>
+                        <div class="psychologist-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (128)</span>
+                        </div>
+                        <div class="psychologist-tags">
+                            <span class="tag">Ansiedad</span>
+                            <span class="tag">Depresión</span>
+                            <span class="tag">TCC</span>
+                        </div>
+                        <p>Especialista en terapia cognitivo-conductual con 10 años de experiencia.</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                            <i class="fas fa-calendar-check"></i> Reservar Cita
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Psicólogo 2 -->
+                <div class="psychologist-card">
+                    <div class="psychologist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="psychologist-info">
+                        <h3>Dr. Carlos Rodríguez</h3>
+                        <span class="psychologist-specialty">Psicoterapia Humanista</span>
+                        <div class="psychologist-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (94)</span>
+                        </div>
+                        <div class="psychologist-tags">
+                            <span class="tag">Autoestima</span>
+                            <span class="tag">Relaciones</span>
+                            <span class="tag">Crecimiento Personal</span>
+                        </div>
+                        <p>Enfoque centrado en la persona y desarrollo del potencial humano.</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                            <i class="fas fa-calendar-check"></i> Reservar Cita
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Psicólogo 3 -->
+                <div class="psychologist-card">
+                    <div class="psychologist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="psychologist-info">
+                        <h3>Lic. Ana Gómez</h3>
+                        <span class="psychologist-specialty">Psicología Infantil</span>
+                        <div class="psychologist-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (156)</span>
+                        </div>
+                        <div class="psychologist-tags">
+                            <span class="tag">Infantil</span>
+                            <span class="tag">Adolescentes</span>
+                            <span class="tag">Familia</span>
+                        </div>
+                        <p>Especialista en terapia infantil y familiar con enfoque lúdico.</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                            <i class="fas fa-calendar-check"></i> Reservar Cita
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Encuestas -->
+    <section class="section" id="encuestas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Miniencuestas de Síntomas</h2>
+                <p>Realiza un seguimiento de tu bienestar emocional con nuestras encuestas validadas.</p>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="phq9">PHQ-9 (Depresión)</div>
+                <div class="tab" data-tab="gad7">GAD-7 (Ansiedad)</div>
+                <div class="tab" data-tab="personalizada">Personalizada</div>
+            </div>
+
+            <div class="tab-content active" id="phq9">
+                <div class="survey-card">
+                    <div class="survey-header">
+                        <div class="survey-icon">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="survey-title">
+                            <h3>Cuestionario de Salud del Paciente (PHQ-9)</h3>
+                            <p>Evalúa la presencia y severidad de síntomas depresivos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="survey-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="phq9-progress"></div>
+                        </div>
+                        <p>Progreso: <span id="phq9-progress-text">0</span>/9 preguntas</p>
+                    </div>
+
+                    <div class="survey-questions" id="phq9-questions">
+                        <!-- Preguntas generadas por JavaScript -->
+                    </div>
+
+                    <button class="btn btn-primary" id="submit-phq9" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Enviar Respuestas
+                    </button>
+                </div>
+            </div>
+
+            <div class="tab-content" id="gad7">
+                <div class="survey-card">
+                    <div class="survey-header">
+                        <div class="survey-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="survey-title">
+                            <h3>Escala de Ansiedad Generalizada (GAD-7)</h3>
+                            <p>Evalúa la presencia y severidad de síntomas de ansiedad</p>
+                        </div>
+                    </div>
+                    
+                    <div class="survey-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="gad7-progress"></div>
+                        </div>
+                        <p>Progreso: <span id="gad7-progress-text">0</span>/7 preguntas</p>
+                    </div>
+
+                    <div class="survey-questions" id="gad7-questions">
+                        <!-- Preguntas generadas por JavaScript -->
+                    </div>
+
+                    <button class="btn btn-primary" id="submit-gad7" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Enviar Respuestas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tu Panel de Seguimiento</h2>
+                <p>Visualiza tu progreso y gestiona tus consultas en un solo lugar.</p>
+            </div>
+            
+            <div class="dashboard">
+                <div class="sidebar">
+                    <div class="sidebar-nav">
+                        <div class="sidebar-item active" data-content="resumen">
+                            <i class="fas fa-chart-line"></i> Resumen
+                        </div>
+                        <div class="sidebar-item" data-content="encuestas">
+                            <i class="fas fa-clipboard-list"></i> Mis Encuestas
+                        </div>
+                        <div class="sidebar-item" data-content="citas">
+                            <i class="fas fa-calendar-alt"></i> Mis Citas
+                        </div>
+                        <div class="sidebar-item" data-content="psicologos">
+                            <i class="fas fa-user-md"></i> Mis Psicólogos
+                        </div>
+                        <div class="sidebar-item" data-content="configuracion">
+                            <i class="fas fa-cog"></i> Configuración
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div id="resumen-content" class="dashboard-section active">
+                        <h3>Resumen de tu Bienestar</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="mood-score">72</div>
+                                <p>Puntuación de Bienestar</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="surveys-taken">5</div>
+                                <p>Encuestas Completadas</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="next-appointment">2</div>
+                                <p>Próximas Citas</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="streak-days">14</div>
+                                <p>Días de Seguimiento</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 40px;">
+                            <h4>Tu Progreso Mensual</h4>
+                            <div style="background-color: var(--light-color); height: 200px; border-radius: var(--radius); display: flex; align-items: flex-end; padding: 20px; margin-top: 20px;">
+                                <div style="display: flex; justify-content: space-around; width: 100%;">
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                                        <div style="width: 30px; height: 120px; background-color: var(--primary-color); border-radius: 5px;"></div>
+                                        <span style="margin-top: 10px;">Sem 1</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                                        <div style="width: 30px; height: 90px; background-color: var(--primary-color); border-radius: 5px;"></div>
+                                        <span style="margin-top: 10px;">Sem 2</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                                        <div style="width: 30px; height: 150px; background-color: var(--primary-color); border-radius: 5px;"></div>
+                                        <span style="margin-top: 10px;">Sem 3</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; align-items: center;">
+                                        <div style="width: 30px; height: 180px; background-color: var(--primary-color); border-radius: 5px;"></div>
+                                        <span style="margin-top: 10px;">Sem 4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="encuestas-content" class="dashboard-section">
+                        <h3>Historial de Encuestas</h3>
+                        <p>Aquí podrás ver el historial de todas tus encuestas completadas.</p>
+                    </div>
+                    
+                    <div id="citas-content" class="dashboard-section">
+                        <h3>Próximas Citas</h3>
+                        <p>Gestiona y visualiza todas tus citas programadas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MindConnect</h3>
+                    <p>Conectamos tu bienestar emocional con especialistas de salud mental verificados.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <i class="fab fa-facebook fa-2x"></i>
+                        <i class="fab fa-twitter fa-2x"></i>
+                        <i class="fab fa-instagram fa-2x"></i>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="footer-links">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#psicologos">Psicólogos</a>
+                        <a href="#encuestas">Encuestas</a>
+                        <a href="#dashboard">Dashboard</a>
+                    </div>
+                    <a href="https://wa.me/521234567890?text=Hola,%20quiero%20más%20información" target="_blank">  
+📩 Enviar mensaje por WhatsApp  
+</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <div class="footer-links">
+                        <a href="#">Blog de Salud Mental</a>
+                        <a href="#">Preguntas Frecuentes</a>
+                        <a href="#">Política de Privacidad</a>
+                        <a href="#">Términos de Servicio</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-envelope"></i> info@mindconnect.com</a>
+                        <a href="#"><i class="fas fa-phone"></i> +1 800 123 4567</a>
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Calle Principal 123, Ciudad</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MindConnect. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeLoginModal">&times;</div>
+            <h3 class="modal-title">Iniciar Sesión</h3>
+            <form id="loginForm">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Correo Electrónico</label>
+                    <input type="email" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="tu@email.com" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Contraseña</label>
+                    <input type="password" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="Tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                ¿No tienes cuenta? <a href="#" style="color: var(--primary-color); font-weight: 600;" id="switchToRegister">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeRegisterModal">&times;</div>
+            <h3 class="modal-title">Crear Cuenta</h3>
+            <form id="registerForm">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Nombre Completo</label>
+                    <input type="text" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="Tu nombre" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Correo Electrónico</label>
+                    <input type="email" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="tu@email.com" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Contraseña</label>
+                    <input type="password" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="Mínimo 8 caracteres" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Confirmar Contraseña</label>
+                    <input type="password" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" placeholder="Repite tu contraseña" required>
+                </div>
+                <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Acepto los <a href="#" style="color: var(--primary-color);">términos y condiciones</a></label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Crear Cuenta</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                ¿Ya tienes cuenta? <a href="#" style="color: var(--primary-color); font-weight: 600;" id="switchToLogin">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Datos para las encuestas
+        const phq9Questions = [
+            "Poco interés o placer en hacer cosas",
+            "Se ha sentido decaído(a), deprimido(a) o sin esperanzas",
+            "Ha tenido dificultad para quedarse o permanecer dormido(a), o ha dormido demasiado",
+            "Se ha sentido cansado(a) o con poca energía",
+            "Sin apetito o ha comido en exceso",
+            "Se ha sentido mal consigo mismo(a) – o que es un fracaso o que ha decepcionado a su familia o a usted mismo(a)",
+            "Ha tenido dificultad para concentrarse en ciertas actividades, tales como leer el periódico o ver la televisión",
+            "¿Se ha movido o hablado tan lento que otras personas podrían haberlo notado? o lo contrario – muy inquieto(a) o agitado(a) que ha estado moviéndose mucho más de lo normal",
+            "Pensamientos de que estaría mejor muerto(a) o de lastimarse de alguna manera"
+        ];
+
+        const gad7Questions = [
+            "Sentirse nervioso, ansioso o con los nervios de punta",
+            "No poder dejar de preocuparse o controlar la preocupación",
+            "Preocuparse demasiado por diferentes cosas",
+            "Dificultad para relajarse",
+            "Estar tan inquieto que es difícil permanecer sentado quieto",
+            "Fácilmente se molesta o se irrita",
+            "Sentir miedo como si algo terrible fuera a suceder"
+        ];
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar encuestas
+            initializeSurvey('phq9', phq9Questions);
+            initializeSurvey('gad7', gad7Questions);
+            
+            // Configurar pestañas
+            setupTabs();
+            
+            // Configurar sidebar del dashboard
+            setupDashboard();
+            
+            // Configurar modales
+            setupModals();
+            
+            // Configurar botones de acción
+            setupActionButtons();
+        });
+
+        // Funciones de encuestas
+        function initializeSurvey(surveyId, questions) {
+            const container = document.getElementById(`${surveyId}-questions`);
+            container.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'question';
+                questionEl.innerHTML = `
+                    <div class="question-text">${index + 1}. ${question}</div>
+                    <div class="options">
+                        ${generateOptions(surveyId, index)}
+                    </div>
+                `;
+                container.appendChild(questionEl);
+            });
+            
+            // Configurar eventos para actualizar progreso
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(input => 
+                input.addEventListener('change', () => updateProgress(surveyId, questions.length)));
